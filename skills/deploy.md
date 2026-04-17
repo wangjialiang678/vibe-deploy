@@ -1,24 +1,23 @@
----
-name: deploy
-description: "部署项目到 VPS：支持静态站、Node/Python/Go 后端、单文件上传。自动检测项目类型，一句话部署。触发词：部署、部署项目、deploy、上线、发布项目、部署到服务器、上传文件到服务器。"
----
-
 # deploy — 一句话部署到 VPS
+
+> **触发词**：部署、部署项目、deploy、上线、发布项目、部署到服务器、上传文件到服务器
+> **频率**：每次部署时使用
 
 将 Vibe Coding 项目部署到已初始化的 VPS。自动检测项目类型，自动构建、上传、配置 nginx。
 
 ## 前提
 
-- 已运行 `server-init` skill 完成服务器初始化
-- `~/.claude/deploy.json` 存在且有效
+- 已运行 `server-init` 完成服务器初始化
+- 配置文件存在且有效
 
 ## Step 0：加载配置
 
-```bash
-cat ~/.claude/deploy.json
-```
+读取 vibe-deploy 配置文件（按优先级查找）：
+1. `~/.config/vibe-deploy/config.json`
+2. `~/.claude/deploy.json`（Claude Code 用户）
+3. 项目根目录 `.vibe-deploy.json`
 
-读取 `servers.default` 指向的服务器配置。如果文件不存在：
+读取 `servers.default` 指向的服务器配置。如果找不到配置文件：
 → "还没有设置服务器。说「设置服务器」来初始化你的 VPS。"
 
 从配置中提取变量：

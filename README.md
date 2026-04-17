@@ -16,10 +16,13 @@ Supports: static sites, React/Vue/Next.js, Node.js/Python/Go backends, single fi
 
 ## Quick Start
 
-### 1. Install the skills
+### 1. Install
 
 ```bash
-# Clone into your Claude Code skills directory
+# Option A: Clone into your project (works with any AI tool via AGENTS.md)
+git clone https://github.com/<user>/vibe-deploy.git
+
+# Option B: Clone as Claude Code global skill
 git clone https://github.com/<user>/vibe-deploy.git ~/.claude/skills/vibe-deploy
 ```
 
@@ -125,18 +128,33 @@ The only provider-specific step is opening ports 80/443 in the cloud console's s
 
 ```
 vibe-deploy/
+├── AGENTS.md                  # Entry point (auto-read by most AI tools)
 ├── skills/
-│   ├── server-init/SKILL.md   # VPS bootstrap (run once)
-│   └── deploy/SKILL.md        # Project deployment (run every time)
+│   ├── server-init.md         # VPS bootstrap instructions (run once)
+│   └── deploy.md              # Project deployment instructions (every time)
 ├── scripts/
 │   └── bootstrap.sh           # Server initialization script
-├── marketplace.json           # Claude Code plugin metadata
 └── README.md                  # This file
 ```
 
+## AI Tool Compatibility
+
+The skill files are plain Markdown — compatible with any AI coding tool:
+
+| Tool | How it reads vibe-deploy |
+|------|------------------------|
+| **Codex CLI** | Auto-reads `AGENTS.md` |
+| **Antigravity** | Auto-reads `AGENTS.md` |
+| **Trae** | Auto-reads `AGENTS.md` |
+| **CodeBuddy** | Auto-reads `AGENTS.md` (fallback) |
+| **Claude Code** | Copy to `~/.claude/skills/` or reference via `CLAUDE.md` |
+| **Cursor** | Copy skills to `.cursor/rules/` as `.mdc` files |
+
+Or just tell your AI: **"Read the AGENTS.md file and set up the deploy tools"** — it will figure out the rest.
+
 ## Requirements
 
-- Claude Code (CLI or IDE extension)
+- Any AI coding tool with shell access (Claude Code, Cursor, Codex, Trae, Antigravity, etc.)
 - macOS or Linux (for SSH/rsync)
 - A cloud VPS running Ubuntu 20.04+
 

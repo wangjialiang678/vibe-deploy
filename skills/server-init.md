@@ -1,9 +1,7 @@
----
-name: server-init
-description: "VPS 首次设置：交互式引导配置云服务器，安装 nginx/Node.js/PM2，创建部署用户，保存配置。支持腾讯云、阿里云、AWS 等任意云平台。触发词：设置服务器、初始化服务器、server init、配置VPS、第一次部署。"
----
-
 # server-init — VPS 首次设置
+
+> **触发词**：设置服务器、初始化服务器、server init、配置 VPS、第一次部署
+> **频率**：每台服务器跑一次
 
 交互式引导用户完成云服务器初始化，使其可以用于 Vibe Coding 项目部署。跑一次即可，之后用 `deploy` skill 日常部署。
 
@@ -99,13 +97,15 @@ ssh -p <PORT> -i <KEY_PATH> -o StrictHostKeyChecking=no -o ConnectTimeout=10 -o 
 
 ### Step 4：上传并执行 bootstrap.sh
 
-bootstrap.sh 位于本 skill 所在的 repo 中：`scripts/bootstrap.sh`
+bootstrap.sh 位于本 skill 所在的 repo 中：`scripts/bootstrap.sh`（相对于 repo 根目录）。
+
+请根据当前工具环境定位此文件。常见位置：
+- Claude Code: `~/.claude/skills/vibe-deploy/scripts/bootstrap.sh`
+- 项目内安装: `./vibe-deploy/scripts/bootstrap.sh`
+- 找不到时用 `find ~ -name "bootstrap.sh" -path "*/vibe-deploy/*" 2>/dev/null`
 
 ```bash
-# 确定 bootstrap.sh 路径（相对于 SKILL.md 所在目录）
-SCRIPT_DIR="$(找到本 repo 的 scripts/ 目录)"
-# 通常在: ~/.claude/skills/vibe-deploy/scripts/bootstrap.sh
-# 或: ~/.claude/skills-external/vibe-deploy/scripts/bootstrap.sh
+SCRIPT_DIR="<bootstrap.sh 所在目录>"
 
 # 上传
 scp -P <PORT> -i <KEY_PATH> -o StrictHostKeyChecking=no \
@@ -150,7 +150,7 @@ ssh -p <PORT> -i "$KEY_PATH" -o StrictHostKeyChecking=no \
 
 ### Step 7：保存配置
 
-写入 `~/.claude/deploy.json`：
+写入配置文件。默认路径 `~/.config/vibe-deploy/config.json`，如果当前工具有标准配置目录也可以放在那里（如 Claude Code 的 `~/.claude/deploy.json`）：
 
 ```json
 {
@@ -175,7 +175,7 @@ ssh -p <PORT> -i "$KEY_PATH" -o StrictHostKeyChecking=no \
 }
 ```
 
-如果 `~/.claude/deploy.json` 已存在（用户有多台服务器），则追加到 `servers` 对象中，key 自动编号（main, server-2, server-3...）。
+如果配置文件已存在（用户有多台服务器），则追加到 `servers` 对象中，key 自动编号（main, server-2, server-3...）。
 
 ### Step 8：完成输出
 
@@ -186,7 +186,7 @@ ssh -p <PORT> -i "$KEY_PATH" -o StrictHostKeyChecking=no \
 👤  部署用户: deploy
 🔑  部署密钥: ~/.ssh/<KEY_NAME>
 🌐  测试页面: http://<IP>
-📁  配置文件: ~/.claude/deploy.json
+📁  配置文件: ~/.config/vibe-deploy/config.json
 
 现在你可以说"部署项目"来上线你的第一个项目了！
 
